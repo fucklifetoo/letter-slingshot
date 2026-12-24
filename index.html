@@ -25,7 +25,7 @@
   body{
     font-family: var(--ui-font);
     color: var(--ink);
-    background: #bfe9ff;
+    background: linear-gradient(180deg, #c9e9ff 0%, #e4f4ff 55%, #f7fbff 100%);
     overflow: hidden;
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
@@ -54,7 +54,7 @@
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
-    background: linear-gradient(180deg, #86d7f6 0%, #b7ecff 45%, #dff8ff 100%);
+    background: linear-gradient(180deg, #b8dcf8 0%, #d8eefa 48%, #f4fbff 100%);
   }
   .world .sun{
     position: absolute;
@@ -987,6 +987,74 @@
     100%{ opacity: 0; transform: scale(1.55); }
   }
 
+  /* ============ 圣诞主题 ============ */
+  .world .snow{
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+  }
+  .world .snow span{
+    position: absolute;
+    top: -30px;
+    width: auto;
+    height: auto;
+    line-height: 1;
+    color: rgba(255, 255, 255, .98);
+    font-size: var(--s, 14px);
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+    text-shadow: 0 0 10px rgba(255, 255, 255, .9), 0 0 3px rgba(80, 130, 180, .35);
+    animation: snowFall linear infinite;
+    opacity: .9;
+  }
+  @keyframes snowFall{
+    0%{ transform: translate3d(0, -10vh, 0) rotate(0deg); }
+    100%{ transform: translate3d(var(--drift, 0px), 115vh, 0) rotate(420deg); }
+  }
+  .world .christmas-tree{
+    position: absolute;
+    bottom: 14%;
+    left: clamp(-10px, 1.5vw, 26px);
+    z-index: 1;
+    width: clamp(78px, 12vmin, 150px);
+    height: auto;
+    filter: drop-shadow(0 8px 10px rgba(40, 60, 40, .18));
+  }
+  .world .christmas-tree.right{
+    left: auto;
+    right: clamp(-6px, 1.2vw, 22px);
+    width: clamp(64px, 9.5vmin, 122px);
+    opacity: .95;
+  }
+  .world .christmas-gift{
+    position: absolute;
+    z-index: 1;
+    bottom: calc(13% + 2px);
+    left: clamp(58px, 9.5vw, 118px);
+    font-size: clamp(26px, 4.6vmin, 52px);
+    line-height: 1;
+    filter: drop-shadow(0 6px 8px rgba(80, 40, 30, .18));
+  }
+  .bird-christmas-hat{
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: -42%;
+    width: 78%;
+    height: 82%;
+    transform: translateX(-50%) rotate(-7deg);
+    transform-origin: 50% 72%;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .hero-christmas-hat{
+    overflow: visible;
+    pointer-events: none;
+  }
+  .bird-svg{
+    overflow: visible;
+  }
+
   /* ============ 响应式 ============ */
   @media (max-width: 480px){
     .setting-row{
@@ -1091,10 +1159,31 @@
       <rect x="50" y="52" width="130" height="28" rx="14"/>
     </g>
   </svg>
+  <div class="snow" id="snowLayer"></div>
+  <svg class="christmas-tree" viewBox="0 0 120 160">
+    <rect x="52" y="124" width="16" height="30" rx="5" fill="#8b5a36"/>
+    <path d="M60 8 L28 58 L42 58 L18 96 L40 96 L10 132 L110 132 L80 96 L102 96 L78 58 L92 58 Z" fill="#2f8f57" stroke="#1f6c43" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M60 8 L48 32 L58 31 L50 55 L64 54 L55 79 L68 78 L60 102 L73 101 L65 120" fill="none" stroke="#ffd95c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="35" cy="68" r="5" fill="#ff6b6b"/>
+    <circle cx="82" cy="64" r="5" fill="#ffd95c"/>
+    <circle cx="47" cy="91" r="4.5" fill="#7dd3ff"/>
+    <circle cx="75" cy="93" r="4.5" fill="#ff8a5c"/>
+    <polygon points="60,2 66,12 54,12" fill="#ffd95c" stroke="#d99b00" stroke-width="2" stroke-linejoin="round"/>
+  </svg>
+  <svg class="christmas-tree right" viewBox="0 0 120 160">
+    <rect x="52" y="124" width="16" height="30" rx="5" fill="#8b5a36"/>
+    <path d="M60 62 L20 128 L100 128 Z" fill="#3a9b61" stroke="#236c48" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M60 18 L36 70 L84 70 Z" fill="#2f8f57" stroke="#1f6c43" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M60 18 L51 41 L59 40 L53 60" fill="none" stroke="#ffd95c" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="47" cy="63" r="4.5" fill="#ff7a7a"/>
+    <circle cx="74" cy="73" r="4.5" fill="#ffd95c"/>
+    <circle cx="41" cy="93" r="4.5" fill="#7dd3ff"/>
+  </svg>
+  <div class="christmas-gift">🎁</div>
   <div class="hills">
     <svg viewBox="0 0 1200 300" preserveAspectRatio="none">
-      <path d="M0 170 C 150 40, 330 50, 470 160 C 620 280, 760 40, 940 110 C 1040 148, 1120 180, 1200 160 L 1200 300 L 0 300 Z" fill="#a3e292"/>
-      <path d="M0 225 C 180 130, 360 160, 540 210 C 740 265, 900 130, 1200 200 L 1200 300 L 0 300 Z" fill="#84d081"/>
+      <path d="M0 170 C 150 40, 330 50, 470 160 C 620 280, 760 40, 940 110 C 1040 148, 1120 180, 1200 160 L 1200 300 L 0 300 Z" fill="#c9ebf8"/>
+      <path d="M0 225 C 180 130, 360 160, 540 210 C 740 265, 900 130, 1200 200 L 1200 300 L 0 300 Z" fill="#e9f7ff"/>
     </svg>
   </div>
   <div class="ground"></div>
@@ -1109,7 +1198,16 @@
         <path d="M80 140 L80 116" fill="none" stroke="#8a4b28" stroke-width="12" stroke-linecap="round"/>
         <path d="M80 116 Q 66 84 42 60" fill="none" stroke="#8a4b28" stroke-width="10" stroke-linecap="round"/>
         <path d="M80 116 Q 94 84 118 60" fill="none" stroke="#8a4b28" stroke-width="10" stroke-linecap="round"/>
-        <use href="#bird-symbol" x="43" y="44" width="72" height="72"/>
+        <g transform="translate(43,44) scale(0.6)">
+          <use href="#bird-symbol" width="120" height="120"/>
+          <g class="hero-christmas-hat" transform="translate(60, 37) scale(0.78) translate(-60, -37)">
+            <path d="M80 6 L34 38 L49 45 L29 64 L98 64 Z" fill="#e53935" stroke="#8d2424" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M80 6 L66 15 L74 20 L61 28 L69 33 L57 41" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+            <path d="M27 62 Q32 75 47 73 L96 73 Q109 71 103 61 L96 57 L37 57 Z" fill="#fff" stroke="#cfd7e0" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="80" cy="7" r="9" fill="#fff" stroke="#cfd7e0" stroke-width="3"/>
+            <path d="M82 12 Q82 22 77 29" fill="none" stroke="#e53935" stroke-width="6" stroke-linecap="round"/>
+          </g>
+        </g>
         <line x1="42" y1="60" x2="54" y2="82" stroke="#7a3f36" stroke-width="4" stroke-linecap="round"/>
         <line x1="118" y1="60" x2="106" y2="82" stroke="#7a3f36" stroke-width="4" stroke-linecap="round"/>
         <path d="M126 88 Q 214 12 300 64" fill="none" stroke="#4a3a20" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10" opacity=".5"/>
@@ -1192,8 +1290,15 @@
 
   <div id="bird" class="bird" aria-hidden="true">
     <div class="bird-inner">
-      <svg viewBox="0 0 120 120">
+      <svg class="bird-svg" viewBox="0 0 120 120">
         <use href="#bird-symbol" width="120" height="120"/>
+      </svg>
+      <svg class="bird-christmas-hat" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M80 6 L34 38 L49 45 L29 64 L98 64 Z" fill="#e53935" stroke="#8d2424" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M80 6 L66 15 L74 20 L61 28 L69 33 L57 41" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+        <path d="M27 62 Q32 75 47 73 L96 73 Q109 71 103 61 L96 57 L37 57 Z" fill="#fff" stroke="#cfd7e0" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="80" cy="7" r="9" fill="#fff" stroke="#cfd7e0" stroke-width="3"/>
+        <path d="M82 12 Q82 22 77 29" fill="none" stroke="#e53935" stroke-width="6" stroke-linecap="round"/>
       </svg>
     </div>
   </div>
@@ -2978,8 +3083,28 @@
     });
   }
 
+  function createSnow(){
+    var layer = $('#snowLayer');
+    if(!layer){ return; }
+    layer.innerHTML = '';
+    for(var i = 0; i < 34; i++){
+      var flake = document.createElement('span');
+      var size = (10 + Math.random() * 12).toFixed(1);
+      flake.textContent = Math.random() < 0.55 ? '❄' : (Math.random() < 0.5 ? '❅' : '❆');
+      flake.style.left = (Math.random() * 100).toFixed(2) + '%';
+      flake.style.setProperty('--s', size + 'px');
+      flake.style.setProperty('--drift', ((Math.random() * 80 - 40)).toFixed(0) + 'px');
+      flake.style.animationDuration = (8 + Math.random() * 9).toFixed(1) + 's';
+      flake.style.animationDelay = (-Math.random() * 12).toFixed(1) + 's';
+      flake.style.opacity = (0.45 + Math.random() * 0.45).toFixed(2);
+      flake.style.zIndex = '3';
+      layer.appendChild(flake);
+    }
+  }
+
   /* ---------- 初始状态 ---------- */
 
+  createSnow();
   loadStore();
   syncSettingsUI();
   updateHome();
